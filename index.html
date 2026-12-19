@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>建築設備士 一次 過去問ドリル</title>
+<meta name="theme-color" content="#14324a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="設備士ドリル">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --ink:#1b2430; --sub:#5b6675; --line:#e2e6ec; --bg:#f4f6f9; --card:#fff;
+  --navy:#14324a; --teal:#127a7a; --teal-l:#e3f3f2; --amber:#c27b12; --amber-l:#fdf3e2;
+  --ok:#1d8a4e; --ok-l:#e5f5ec; --ng:#c63b3b; --ng-l:#fbe9e9;
+  --g:#3c6fb6; --h:#8a4fb0; --s:#127a7a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.6}
+button{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .hbtn{background:rgba(255,255,255,.12);border:0;border-radius:8px;padding:6px 10px;color:#fff;font-size:14px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;font-size:12px;color:var(--sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--teal);font-weight:700}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,50,74,.06),0 0 0 1px var(--line)}
+h2{font-size:15px;margin:18px 4px 8px;color:var(--navy)}
+h2:first-child{margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mode{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.mode .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none;color:#fff}
+.mode b{display:block;font-size:15px}
+.mode small{color:var(--sub);font-size:12.5px;display:block;line-height:1.4}
+.mode .arr{margin-left:auto;color:#a5aebb}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);cursor:pointer;user-select:none}
+.sw input{width:18px;height:18px;accent-color:var(--teal)}
+.yeargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.ybtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer}
+.ybtn b{display:block;font-size:15px}.ybtn small{color:var(--sub);font-size:11.5px}
+.list .it{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .it:last-child{border-bottom:0}
+.list .it .nm{flex:1;font-size:14.5px}
+.list .it .ct{font-size:12px;color:var(--sub);white-space:nowrap}
+.bar{height:6px;background:#edf0f4;border-radius:3px;overflow:hidden;width:60px;flex:none}
+.bar i{display:block;height:100%;background:var(--teal)}
+.tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;font-weight:700;line-height:1.6;white-space:nowrap}
+.tg{background:#e8effa;color:var(--g)}.th{background:#f2e9f8;color:var(--h)}.ts{background:var(--teal-l);color:var(--s)}
+.tmeta{background:#eef1f5;color:var(--sub);font-weight:600}
+/* question */
+.qhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.prog{height:4px;background:#e1e6ec;border-radius:2px;margin:-4px 0 12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);transition:width .2s}
+.stem{white-space:pre-wrap;font-size:16px;margin:2px 0 12px}
+.qimg{width:100%;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:block}
+.imghint{font-size:12px;color:var(--sub);text-align:right;margin:4px 2px 10px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.opt .no{flex:none;width:26px;height:26px;border-radius:50%;background:#eef1f5;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt:active{transform:scale(.995)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}.opt.ok .no{background:var(--ok);color:#fff}
+.opt.ng{border-color:var(--ng);background:var(--ng-l)}.opt.ng .no{background:var(--ng);color:#fff}
+.opt.dim{opacity:.6}
+.numrow{display:flex;gap:8px;margin-bottom:8px}
+.numrow .opt{justify-content:center;padding:14px 0;margin:0}
+.numrow .opt .no{width:auto;height:auto;background:none;font-size:18px}
+.numrow .opt.ok .no,.numrow .opt.ng .no{background:none;color:inherit}
+.verdict{white-space:nowrap;flex-wrap:wrap;border-radius:12px;padding:10px 14px;margin:6px 0 10px;font-weight:700;display:flex;align-items:center;gap:10px}
+.verdict.ok{background:var(--ok-l);color:var(--ok)}.verdict.ng{background:var(--ng-l);color:var(--ng)}
+.verdict span{white-space:normal;font-weight:500;color:var(--ink);font-size:14px}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;width:100%;font-size:16px}
+.btn.sec{background:#fff;color:var(--navy);box-shadow:0 0 0 1px var(--line)}
+.btns{display:flex;gap:8px}
+.star{border:0;background:none;font-size:20px;cursor:pointer;color:#c5ccd6;margin-left:auto;padding:0 4px}
+.star.on{color:#e0a116}
+/* results */
+.big{font-size:40px;font-weight:800;color:var(--navy);line-height:1.1}
+.pass{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px}
+.pass.y{background:var(--ok-l);color:var(--ok)}.pass.n{background:var(--ng-l);color:var(--ng)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+th{color:var(--sub);font-weight:600;font-size:12px}
+td.l,th.l{text-align:left}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.heat td.c{width:26px;min-width:26px;padding:4px 0;font-size:12px;font-weight:700}
+.heat td.l{min-width:118px;font-size:12px;line-height:1.35}
+.heat tr{cursor:pointer}
+.h0{color:#c7cdd6;font-weight:400!important}.h1{background:#d9f0ee}.h2{background:#9fd8d3}.h3{background:#5fb9b2;color:#fff}.h4{background:#2e8f88;color:#fff}
+.note{font-size:12.5px;color:var(--sub);line-height:1.55}
+.grp{border-left:3px solid var(--amber);padding-left:10px;margin:2px 0}
+.grp .gh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.st{display:flex;gap:8px;font-size:14px;line-height:1.55;padding:5px 0;border-top:1px dashed var(--line)}
+.st:first-of-type{border-top:0}
+.mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px}
+.mk.o{background:var(--ok-l);color:var(--ok)}.mk.x{background:var(--ng-l);color:var(--ng)}
+.st .yy{flex:none;font-size:11.5px;color:var(--sub);width:34px;margin-top:2px}
+.more{display:block;margin:6px auto 0;border:0;background:none;color:var(--teal);font-weight:700;cursor:pointer;padding:8px}
+.ox{display:flex;gap:10px;margin-top:6px}
+.ox button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 0;font-size:28px;font-weight:800;cursor:pointer}
+.ox .o{color:var(--ok)}.ox .x{color:var(--ng)}
+.ox button.ok{background:var(--ok-l);border-color:var(--ok)}.ox button.ng{background:var(--ng-l);border-color:var(--ng)}
+.zoom{position:fixed;inset:0;background:rgba(10,20,30,.92);z-index:50;overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+.zoom.on{display:block}
+.zoom img{width:200%;max-width:1600px;background:#fff;display:block;margin:60px auto 40px}
+.zoom .x{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;background:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;z-index:51}
+.empty{color:var(--sub);text-align:center;padding:24px 8px;font-size:14px}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;max-width:100%}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kpi div{background:#f6f8fb;border-radius:10px;padding:8px 4px}
+.kpi b{display:block;font-size:20px;color:var(--navy)}
+.kpi small{font-size:11.5px;color:var(--sub)}
+@media (min-width:600px){.zoom img{width:140%}}
+</style>
+</head>
+<body>
+<header class="top"><button class="hbtn" id="back" style="display:none">‹ 戻る</button><h1 id="ttl">建築設備士 一次 過去問ドリル</h1></header>
+<main id="main"></main>
+<nav class="tabs" id="tabs">
+  <button data-t="drill" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>ドリル</button>
+  <button data-t="freq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>頻出まとめ</button>
+  <button data-t="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>成績</button>
+</nav>
+<div class="zoom" id="zoom"><button class="x" id="zx">閉じる ✕</button><img id="zimg" alt=""></div>
+<script src="data.js"></script>
+<script>
+(()=>{
+const D=window.BMEE, Q=D.Q, G=D.G, P=D.P;
+const SUB={g:'建築一般知識',h:'建築法規',s:'建築設備'}, SUBS={g:'一般',h:'法規',s:'設備'};
+const YEARS=[...new Set(Q.map(q=>q.y))].sort((a,b)=>b-a);
+const byId={}; Q.forEach(q=>byId[q.id]=q);
+const wareki=y=> y>=2019 ? (y===2019?'R元':'R'+(y-2018)) : 'H'+(y-1988);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---- storage ----
+const KEY='bmee-drill-v1';
+let ST={h:{},bm:[],ox:{},sub:'all',recent:false,shuf:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s) ST=Object.assign(ST,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const rec=(id,ok)=>{const r=ST.h[id]||[0,0,0]; r[ok?0:1]++; r[2]=ok?1:0; ST.h[id]=r; save();};
+// ---- filters ----
+const pool=()=>Q.filter(q=>(ST.sub==='all'||q.s===ST.sub)&&(!ST.recent||q.y>=2020));
+const topicsOf=s=>{const m={};Q.filter(q=>q.s===s).forEach(q=>{(m[q.t]=m[q.t]||[]).push(q)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
+const acc=qs=>{let c=0,w=0,n=0;qs.forEach(q=>{const r=ST.h[q.id];if(r){n++;c+=r[2]}});return {n,c,rate:n?c/n:null}};
+// ---- nav ----
+let tab='drill', stack=[];
+const setTitle=(t,back)=>{$('#ttl').textContent=t;$('#back').style.display=back?'':'none'};
+$('#back').onclick=()=>{const f=stack.pop(); f?f():home();};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;stack=[];document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render();});
+const render=()=>{window.scrollTo(0,0); if(tab==='drill')home(); else if(tab==='freq')freq(); else stat();};
+const M=html=>{$('#main').innerHTML=html;window.scrollTo(0,0)};
+const subTag=s=>`<span class="tag t${s}">${SUBS[s]}</span>`;
+
+// ================= HOME =================
+function home(){
+  stack=[]; setTitle('建築設備士 一次 過去問ドリル',false);
+  const p=pool(); const wrong=p.filter(q=>ST.h[q.id]&&ST.h[q.id][2]===0); const bm=p.filter(q=>ST.bm.includes(q.id));
+  const oxn=G.filter(g=>ST.sub==='all'||g.s===ST.sub).length;
+  M(`
+  <div class="card">
+    <div class="chips" id="subs">${[['all','全科目'],['g','建築一般知識'],['h','建築法規'],['s','建築設備']].map(([k,v])=>`<button class="chip ${ST.sub===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px;gap:16px">
+      <label class="sw"><input type="checkbox" id="recent" ${ST.recent?'checked':''}>令和2年以降のみ（現行4肢）</label>
+      <label class="sw"><input type="checkbox" id="shuf" ${ST.shuf?'checked':''}>出題順シャッフル</label>
+    </div>
+    <div class="note" style="margin-top:6px">対象 ${p.length}問（${ST.recent?'R2〜':'H29〜'}R${YEARS[0]-2018}・10年分から）</div>
+  </div>
+  <button class="mode" id="m-year"><span class="ic" style="background:var(--navy)">年</span><span><b>年度別（本番形式）</b><small>1年分を問題番号順に。終了時に合格基準点と比較</small></span><span class="arr">›</span></button>
+  <button class="mode" id="m-topic"><span class="ic" style="background:var(--teal)">分</span><span><b>分野別</b><small>同じ分野を年度横断でまとめて解く</small></span><span class="arr">›</span></button>
+  <button class="mode" id="m-rand"><span class="ic" style="background:#3c6fb6">ラ</span><span><b>ランダム</b><small>10問・20問・30問から選択</small></span><span class="arr">›</span></button>
+  <button class="mode" id="m-ox"><span class="ic" style="background:var(--amber)">○×</span><span><b>頻出肢 ○×</b><small>複数年で繰り返し出た記述 ${oxn}組から20問</small></span><span class="arr">›</span></button>
+  <button class="mode" id="m-wrong"><span class="ic" style="background:var(--ng)">苦</span><span><b>苦手復習</b><small>直近で間違えた問題 ${wrong.length}問</small></span><span class="arr">›</span></button>
+  <button class="mode" id="m-bm"><span class="ic" style="background:#e0a116">★</span><span><b>ブックマーク</b><small>★を付けた問題 ${bm.length}問</small></span><span class="arr">›</span></button>
+  <p class="note" style="margin-top:14px">出典：公益財団法人 建築技術教育普及センター「建築設備士試験 第一次試験（学科）」問題・正答肢（平成29年〜令和8年）。法令問題は各年度の試験時点の法令に基づく正答です。図・表・数式を含む問題は問題用紙の画像で表示します（タップで拡大）。</p>
+  `);
+  document.querySelectorAll('#subs .chip').forEach(b=>b.onclick=()=>{ST.sub=b.dataset.k;save();home();});
+  $('#recent').onchange=e=>{ST.recent=e.target.checked;save();home();};
+  $('#shuf').onchange=e=>{ST.shuf=e.target.checked;save();};
+  $('#m-year').onclick=yearPick; $('#m-topic').onclick=topicPick; $('#m-rand').onclick=randPick;
+  $('#m-ox').onclick=()=>oxStart();
+  $('#m-wrong').onclick=()=>wrong.length?start(wrong,'苦手復習'):alert('まだ間違えた問題はありません');
+  $('#m-bm').onclick=()=>bm.length?start(bm,'ブックマーク'):alert('★を付けた問題はまだありません');
+}
+function yearPick(){
+  stack.push(home); setTitle('年度別',true);
+  const ys=YEARS.filter(y=>!ST.recent||y>=2020);
+  M(`<h2>年度を選択（${ST.sub==='all'?'全科目':SUB[ST.sub]}）</h2><div class="yeargrid">${ys.map(y=>{const qs=Q.filter(q=>q.y===y&&(ST.sub==='all'||q.s===ST.sub));const a=acc(qs);return `<button class="ybtn" data-y="${y}"><b>${wareki(y)}</b><small>${y}年・${qs.length}問</small><br><small>${a.n?`回答${a.n} 正答${Math.round(a.rate*100)}%`:'未回答'}</small></button>`}).join('')}</div>`);
+  document.querySelectorAll('.ybtn').forEach(b=>b.onclick=()=>{const y=+b.dataset.y;const qs=Q.filter(q=>q.y===y&&(ST.sub==='all'||q.s===ST.sub));start(qs,`${wareki(y)}（${y}）${ST.sub==='all'?'':SUB[ST.sub]}`,{year:y,noShuffle:true});});
+}
+function topicPick(sub){
+  stack.push(home); setTitle('分野別',true);
+  const subs=ST.sub==='all'?['g','h','s']:[ST.sub];
+  M(subs.map(s=>`<h2>${SUB[s]}</h2><div class="card list">${topicsOf(s).map(([t,qs])=>{qs=qs.filter(q=>!ST.recent||q.y>=2020);const a=acc(qs);return `<div class="it" data-s="${s}" data-t="${esc(t)}"><span class="nm">${esc(t)}</span><span class="ct">${qs.length}問${a.n?`・${Math.round(a.rate*100)}%`:''}</span><span class="bar"><i style="width:${a.n?a.rate*100:0}%"></i></span></div>`}).join('')}</div>`).join(''));
+  document.querySelectorAll('.list .it').forEach(el=>el.onclick=()=>{const qs=Q.filter(q=>q.s===el.dataset.s&&q.t===el.dataset.t&&(!ST.recent||q.y>=2020)).sort((a,b)=>b.y-a.y);start(qs,el.dataset.t);});
+}
+function randPick(){
+  stack.push(home); setTitle('ランダム',true);
+  M(`<h2>問題数</h2><div class="yeargrid">${[10,20,30,50].map(n=>`<button class="ybtn" data-n="${n}"><b>${n}問</b><small>${ST.sub==='all'?'全科目':SUB[ST.sub]}</small></button>`).join('')}</div>`);
+  document.querySelectorAll('.ybtn').forEach(b=>b.onclick=()=>start(shuffle(pool()).slice(0,+b.dataset.n),`ランダム${b.dataset.n}問`,{noShuffle:true}));
+}
+
+// ================= QUIZ =================
+let S=null;
+function start(list,title,opt={}){
+  if(!list.length){alert('該当する問題がありません');return}
+  const qs=(ST.shuf&&!opt.noShuffle)?shuffle(list):list.slice();
+  S={qs,i:0,ans:[],title,year:opt.year||null};
+  stack=[home]; showQ();
+}
+function showQ(){
+  const q=S.qs[S.i]; setTitle(S.title,true);
+  $('#back').onclick=()=>{ if(S.ans.length&&!confirm('中断して戻りますか？（解答済みの記録は保存されています）'))return; home(); $('#back').onclick=()=>{const f=stack.pop();f?f():home();}; };
+  const fav=ST.bm.includes(q.id);
+  const head=`<div class="prog"><i style="width:${S.i/S.qs.length*100}%"></i></div>
+  <div class="qhead">${subTag(q.s)}<span class="tag tmeta">${wareki(q.y)} No.${q.n}</span><span class="tag tmeta">${esc(q.t)}</span><span style="font-size:12px;color:var(--sub)">${S.i+1} / ${S.qs.length}</span><button class="star ${fav?'on':''}" id="fav" aria-label="ブックマーク">★</button></div>`;
+  let body;
+  if(q.img){
+    body=`<img class="qimg" id="qi" src="img/${q.img}" alt="問題 ${wareki(q.y)} ${SUB[q.s]} No.${q.n}"><div class="imghint">タップで拡大</div>
+    <div class="numrow">${Array.from({length:q.k},(_,i)=>`<button class="opt" data-i="${i+1}"><span class="no">${i+1}</span></button>`).join('')}</div>`;
+  }else{
+    body=`<div class="stem">${esc(q.q)}</div>${q.o.map((o,i)=>`<button class="opt" data-i="${i+1}"><span class="no">${i+1}</span><span>${esc(o)}</span></button>`).join('')}`;
+  }
+  M(`<div class="card">${head}${body}<div id="after"></div></div>`);
+  $('#fav').onclick=e=>{const k=ST.bm.indexOf(q.id); k>=0?ST.bm.splice(k,1):ST.bm.push(q.id); save(); e.target.classList.toggle('on');};
+  if(q.img) $('#qi').onclick=()=>{ $('#zimg').src='img/'+q.img; $('#zoom').classList.add('on'); };
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q,+b.dataset.i));
+}
+function answer(q,i){
+  if(S.ans[S.i]!==undefined) return;
+  const ok=i===q.a; S.ans[S.i]=ok; rec(q.id,ok);
+  document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i; if(k===q.a)b.classList.add('ok'); else if(k===i)b.classList.add('ng'); else b.classList.add('dim');});
+  const last=S.i===S.qs.length-1;
+  $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}">${ok?'○ 正解':'× 不正解'}<span>正答肢 ${q.a}</span></div>
+   <div class="btns"><button class="btn" id="nx">${last?'結果を見る':'次の問題 ›'}</button></div>`;
+  $('#nx').onclick=()=>{ if(last) result(); else {S.i++; showQ();} };
+  $('#after').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function result(){
+  setTitle('結果',true); $('#back').onclick=()=>{home(); $('#back').onclick=()=>{const f=stack.pop();f?f():home();};};
+  const n=S.ans.length, c=S.ans.filter(Boolean).length;
+  let passHtml='';
+  if(S.year){
+    const pm=P[S.year]; const subs=['g','h','s']; const names=['建築一般知識','建築法規','建築設備'];
+    const sc=subs.map(s=>S.qs.reduce((a,q,i)=>a+(q.s===s&&S.ans[i]?1:0),0));
+    const rows=subs.map((s,k)=>({s,k,has:S.qs.some(q=>q.s===s)})).filter(r=>r.has);
+    passHtml=`<table style="margin-top:12px"><tr><th class="l">科目</th><th>得点</th><th>基準点</th><th></th></tr>${rows.map(r=>`<tr><td class="l">${names[r.k]}</td><td>${sc[r.k]} / ${S.qs.filter(q=>q.s===r.s).length}</td><td>${pm[r.k]}</td><td><span class="pass ${sc[r.k]>=pm[r.k]?'y':'n'}">${sc[r.k]>=pm[r.k]?'到達':'未達'}</span></td></tr>`).join('')}
+    ${rows.length===3?`<tr><td class="l"><b>総得点</b></td><td><b>${c} / ${n}</b></td><td>${pm[3]}</td><td><span class="pass ${(c>=pm[3]&&sc.every((v,k)=>v>=pm[k]))?'y':'n'}">${(c>=pm[3]&&sc.every((v,k)=>v>=pm[k]))?'合格ライン':'不合格ライン'}</span></td></tr>`:''}</table>
+    <p class="note">${wareki(S.year)}の合格基準点（全科目の基準点と総得点の基準点をすべて満たすと合格）。</p>`;
+  }
+  const bt={}; S.qs.forEach((q,i)=>{const k=q.t; bt[k]=bt[k]||[0,0]; bt[k][1]++; if(S.ans[i])bt[k][0]++;});
+  const wrongs=S.qs.filter((q,i)=>S.ans[i]===false);
+  M(`<div class="card" style="text-align:center"><div class="note">${esc(S.title)}</div><div class="big">${c} <span style="font-size:20px;color:var(--sub)">/ ${n}</span></div><div class="note">正答率 ${n?Math.round(c/n*100):0}%</div>${passHtml}</div>
+  <h2>分野別</h2><div class="card"><table>${Object.entries(bt).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([t,v])=>`<tr><td class="l">${esc(t)}</td><td>${v[0]}/${v[1]}</td></tr>`).join('')}</table></div>
+  <div class="btns" style="flex-direction:column">${wrongs.length?`<button class="btn" id="rw">間違えた ${wrongs.length}問を解き直す</button>`:''}<button class="btn sec" id="hm">ホームへ</button></div>`);
+  if(wrongs.length) $('#rw').onclick=()=>start(wrongs,'解き直し',{noShuffle:true});
+  $('#hm').onclick=home;
+}
+// zoom
+$('#zx').onclick=()=>$('#zoom').classList.remove('on');
+$('#zoom').onclick=e=>{if(e.target.id==='zoom')$('#zoom').classList.remove('on')};
+
+// ================= ○× =================
+let O=null;
+function oxStart(list){
+  let gs=list||shuffle(G.filter(g=>ST.sub==='all'||g.s===ST.sub)).slice(0,20);
+  if(!gs.length){alert('該当する記述がありません');return}
+  O={items:gs.map(g=>{const it=g.it[Math.random()*g.it.length|0];return {g,it}}),i:0,c:0};
+  stack=[home]; oxShow();
+}
+function oxShow(){
+  const {g,it}=O.items[O.i]; setTitle('頻出肢 ○×',true);
+  $('#back').onclick=()=>{home(); $('#back').onclick=()=>{const f=stack.pop();f?f():home();};};
+  M(`<div class="card"><div class="prog"><i style="width:${O.i/O.items.length*100}%"></i></div>
+  <div class="qhead">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}年で出題</span><span style="font-size:12px;color:var(--sub);margin-left:auto">${O.i+1} / ${O.items.length}</span></div>
+  <div class="stem" style="font-size:16.5px">${esc(it.tx)}</div>
+  <div class="ox"><button class="o" data-v="1">○</button><button class="x" data-v="0">×</button></div><div id="after"></div></div>`);
+  document.querySelectorAll('.ox button').forEach(b=>b.onclick=()=>{
+    if(O.done) return; O.done=true;
+    const v=b.dataset.v==='1', ok=v===it.ok; if(ok)O.c++;
+    ST.ox[it.id+'-'+it.i]=ok?1:0; save();
+    document.querySelectorAll('.ox button').forEach(x=>{const xv=x.dataset.v==='1'; if(xv===it.ok)x.classList.add('ok'); else if(x===b)x.classList.add('ng');});
+    const others=g.it.filter(x=>x!==it);
+    const last=O.i===O.items.length-1;
+    $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}" style="margin-top:12px">${ok?'正解':'不正解'}<span>この記述は「${it.ok?'○ 正しい':'× 誤り'}」（${wareki(it.y)} ${SUBS[g.s]} No.${+it.id.slice(5)} 肢${it.i}）</span></div>
+    ${others.length?`<div class="note" style="margin:4px 0 6px">類似の記述（他年度）</div>${others.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${esc(x.tx)}</span></div>`).join('')}`:''}
+    <div class="btns" style="margin-top:10px"><button class="btn sec" id="src">元の問題</button><button class="btn" id="nx">${last?'結果':'次へ ›'}</button></div>`;
+    $('#nx').onclick=()=>{O.done=false; if(last) oxResult(); else {O.i++; oxShow();}};
+    $('#src').onclick=()=>{const q=byId[it.id]; start([q],'元の問題',{noShuffle:true});};
+  });
+}
+function oxResult(){
+  setTitle('○× 結果',true);
+  M(`<div class="card" style="text-align:center"><div class="note">頻出肢 ○×</div><div class="big">${O.c} <span style="font-size:20px;color:var(--sub)">/ ${O.items.length}</span></div></div>
+  <div class="btns" style="flex-direction:column"><button class="btn" id="ag">もう20問</button><button class="btn sec" id="hm">ホームへ</button></div>`);
+  $('#ag').onclick=()=>oxStart(); $('#hm').onclick=home;
+}
+
+// ================= FREQUENCY =================
+let fsub='s', gsub='all', gtopic='', gmin=3, gshow=30;
+function freq(){
+  setTitle('頻出まとめ',false);
+  const ys=YEARS.slice().sort((a,b)=>a-b);
+  const tps=topicsOf(fsub);
+  const lvl=n=>n===0?'h0':n===1?'h1':n===2?'h2':n===3?'h3':'h4';
+  const mostNo=qs=>{const m={};qs.forEach(q=>m[q.n]=(m[q.n]||0)+1);const e=Object.entries(m).sort((a,b)=>b[1]-a[1]);return e.slice(0,2).map(x=>'No.'+x[0]).join('・')};
+  const cover=qs=>new Set(qs.map(q=>q.y)).size;
+  const topEvery=tps.filter(([t,qs])=>cover(qs)===ys.length);
+  // groups filtered
+  const gf=G.filter(g=>(gsub==='all'||g.s===gsub)&&(!gtopic||g.t===gtopic)&&g.yrs.length>=gmin);
+  const topicOpts=[...new Set(G.filter(g=>gsub==='all'||g.s===gsub).map(g=>g.t))].sort();
+  M(`
+  <h2>分野別 出題数（10年）</h2>
+  <div class="card">
+    <div class="chips" id="fs">${['g','h','s'].map(s=>`<button class="chip ${fsub===s?'on':''}" data-s="${s}">${SUB[s]}</button>`).join('')}</div>
+    <p class="note" style="margin:8px 0 6px">色が濃いほどその年の出題数が多い分野。行をタップするとその分野のドリルを開始。<b>毎年出題（10/10年）：${topEvery.length}分野</b></p>
+    <div class="scroll"><table class="heat"><tr><th class="l">分野</th>${ys.map(y=>`<th>${String(y).slice(2)}</th>`).join('')}<th>計</th><th>主な出題位置</th></tr>
+    ${tps.map(([t,qs])=>`<tr data-t="${esc(t)}"><td class="l">${esc(t)}${cover(qs)===ys.length?' <span class="tag" style="background:var(--amber-l);color:var(--amber)">毎年</span>':''}</td>${ys.map(y=>{const n=qs.filter(q=>q.y===y).length;return `<td class="c ${lvl(n)}">${n||'·'}</td>`}).join('')}<td><b>${qs.length}</b></td><td style="font-size:11.5px;white-space:nowrap">${mostNo(qs)}</td></tr>`).join('')}
+    </table></div>
+    <p class="note" style="margin-top:8px">H29〜R元は一般30・法規20・設備50問（5肢）、R2以降は27・18・60問（4肢）。分野は問題文の主題から自動分類。</p>
+  </div>
+
+  <h2>繰り返し出題された記述（頻出肢）</h2>
+  <div class="card">
+    <p class="note" style="margin:0 0 8px">2つ以上の年度で同一・類似の記述が出た選択肢を、正答肢から判定した ○（正しい）／×（誤り）付きでまとめています。数値や語句を入れ替えた「ひっかけ」も並べて確認できます。</p>
+    <div class="row" style="margin-bottom:8px">
+      <select id="gs"><option value="all">全科目</option>${['g','h','s'].map(s=>`<option value="${s}" ${gsub===s?'selected':''}>${SUB[s]}</option>`).join('')}</select>
+      <select id="gt"><option value="">全分野</option>${topicOpts.map(t=>`<option ${gtopic===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+      <select id="gm">${[2,3,4,5].map(n=>`<option value="${n}" ${gmin===n?'selected':''}>${n}年以上</option>`).join('')}</select>
+    </div>
+    <div class="note">${gf.length}組${gf.length?`　<button class="chip" id="gox" style="padding:3px 10px;font-size:12.5px">この条件で ○× を解く</button>`:''}</div>
+  </div>
+  <div id="glist">${gf.slice(0,gshow).map(gCard).join('')||'<div class="empty">該当なし</div>'}</div>
+  ${gf.length>gshow?`<button class="more" id="gmore">さらに表示（残り${gf.length-gshow}組）</button>`:''}
+
+  <h2>合格基準点の推移</h2>
+  <div class="card scroll"><table><tr><th class="l">年度</th><th>一般</th><th>法規</th><th>設備</th><th>総得点</th></tr>
+  ${YEARS.map(y=>{const p=P[y];const full=y<=2019?[30,20,50,100]:[27,18,60,105];return `<tr><td class="l">${wareki(y)}（${y}）</td>${p.map((v,k)=>`<td>${v}<span style="color:var(--sub);font-size:11px">/${full[k]}</span></td>`).join('')}</tr>`}).join('')}
+  </table><p class="note">原則はR2以降で一般13・法規9・設備30・総得点70点。難易度により補正あり。</p></div>
+  `);
+  document.querySelectorAll('#fs .chip').forEach(b=>b.onclick=()=>{fsub=b.dataset.s;freq();});
+  document.querySelectorAll('.heat tr[data-t]').forEach(tr=>tr.onclick=()=>{const qs=Q.filter(q=>q.s===fsub&&q.t===tr.dataset.t).sort((a,b)=>b.y-a.y); tab='drill'; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill')); start(qs,tr.dataset.t);});
+  $('#gs').onchange=e=>{gsub=e.target.value;gtopic='';gshow=30;freq();};
+  $('#gt').onchange=e=>{gtopic=e.target.value;gshow=30;freq();};
+  $('#gm').onchange=e=>{gmin=+e.target.value;gshow=30;freq();};
+  if($('#gmore')) $('#gmore').onclick=()=>{gshow+=30;const y=window.scrollY;freq();window.scrollTo(0,y);};
+  if($('#gox')) $('#gox').onclick=()=>{tab='drill';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill'));oxStart(shuffle(gf).slice(0,20));};
+}
+function gCard(g){
+  return `<div class="card"><div class="grp"><div class="gh">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}年で出題</span></div>
+  ${g.it.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${esc(x.tx)}</span></div>`).join('')}</div></div>`;
+}
+
+// ================= STATS =================
+function stat(){
+  setTitle('成績',false);
+  const ids=Object.keys(ST.h); const n=ids.length; const c=ids.filter(id=>ST.h[id][2]===1).length;
+  const tot=ids.reduce((a,id)=>a+ST.h[id][0]+ST.h[id][1],0);
+  const rows=['g','h','s'].map(s=>{const qs=Q.filter(q=>q.s===s);const a=acc(qs);return {s,qs,a}});
+  M(`<div class="card"><div class="kpi"><div><b>${n}</b><small>解いた問題 / ${Q.length}</small></div><div><b>${n?Math.round(c/n*100):0}%</b><small>直近の正答率</small></div><div><b>${tot}</b><small>延べ解答数</small></div></div></div>
+  ${rows.map(({s,qs,a})=>`<h2>${SUB[s]}　<span style="font-weight:400;font-size:13px;color:var(--sub)">${a.n}/${qs.length}問・${a.n?Math.round(a.rate*100)+'%':'—'}</span></h2>
+  <div class="card list">${topicsOf(s).map(([t,tq])=>{const b=acc(tq);return `<div class="it" data-s="${s}" data-t="${esc(t)}"><span class="nm">${esc(t)}</span><span class="ct">${b.n}/${tq.length}${b.n?`・${Math.round(b.rate*100)}%`:''}</span><span class="bar"><i style="width:${b.n?b.rate*100:0}%;background:${b.n&&b.rate<.6?'var(--ng)':'var(--teal)'}"></i></span></div>`}).join('')}</div>`).join('')}
+  <button class="btn sec" id="rs" style="margin-top:8px">記録をリセット</button>
+  <p class="note">記録はこの端末のブラウザ内にのみ保存されます。</p>`);
+  document.querySelectorAll('.list .it').forEach(el=>el.onclick=()=>{const qs=Q.filter(q=>q.s===el.dataset.s&&q.t===el.dataset.t).sort((a,b)=>b.y-a.y); tab='drill'; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill')); start(qs,el.dataset.t);});
+  $('#rs').onclick=()=>{if(confirm('解答記録・ブックマークをすべて消去しますか？')){ST.h={};ST.bm=[];ST.ox={};save();stat();}};
+}
+
+render();
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+})();
+</script>
+</body>
+</html>
