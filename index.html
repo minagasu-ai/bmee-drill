@@ -118,6 +118,22 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--l
 .kpi b{display:block;font-size:20px;color:var(--navy)}
 .kpi small{font-size:11.5px;color:var(--sub)}
 @media (min-width:600px){.zoom img{width:140%}}
+.expl{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14.5px;line-height:1.7}
+.expl b{display:block;font-size:12.5px;color:var(--teal);margin-bottom:2px}
+.law{background:#fff6e6;border:1px solid #f0c878;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
+.law b{display:block;font-size:12.5px;color:#b06d00;margin-bottom:2px}
+.tlaw{background:#fff0d4;color:#b06d00}
+.ai{font-size:11px;color:var(--sub);margin:-4px 2px 10px}
+.rk{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}
+.rk:first-child{border-top:0}
+.rk .n{flex:none;width:26px;text-align:right;font-weight:800;color:var(--navy);font-size:15px;line-height:1.5}
+.rk .bd{flex:1;min-width:0}
+.rk .lb{font-weight:700;font-size:14.5px;line-height:1.45}
+.rk .mt{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.rk .ct{flex:none;font-weight:800;color:var(--amber);font-size:15px;line-height:1.5;white-space:nowrap}
+.yrs{display:flex;gap:2px;flex-wrap:wrap;margin-top:5px}
+.yrs i{font-style:normal;font-size:10.5px;border-radius:4px;padding:0 3px;line-height:1.6;background:#f0f2f5;color:#c2c8d0}
+.yrs i.on{background:var(--teal);color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -132,7 +148,7 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--l
 <script src="data.js"></script>
 <script>
 (()=>{
-const D=window.BMEE, Q=D.Q, G=D.G, P=D.P;
+const D=window.BMEE, Q=D.Q, G=D.G, P=D.P, C=D.C||[];
 const SUB={g:'建築一般知識',h:'建築法規',s:'建築設備'}, SUBS={g:'一般',h:'法規',s:'設備'};
 const YEARS=[...new Set(Q.map(q=>q.y))].sort((a,b)=>b-a);
 const byId={}; Q.forEach(q=>byId[q.id]=q);
@@ -220,7 +236,7 @@ function showQ(){
   $('#back').onclick=()=>{ if(S.ans.length&&!confirm('中断して戻りますか？（解答済みの記録は保存されています）'))return; home(); $('#back').onclick=()=>{const f=stack.pop();f?f():home();}; };
   const fav=ST.bm.includes(q.id);
   const head=`<div class="prog"><i style="width:${S.i/S.qs.length*100}%"></i></div>
-  <div class="qhead">${subTag(q.s)}<span class="tag tmeta">${wareki(q.y)} No.${q.n}</span><span class="tag tmeta">${esc(q.t)}</span><span style="font-size:12px;color:var(--sub)">${S.i+1} / ${S.qs.length}</span><button class="star ${fav?'on':''}" id="fav" aria-label="ブックマーク">★</button></div>`;
+  <div class="qhead">${subTag(q.s)}<span class="tag tmeta">${wareki(q.y)} No.${q.n}</span><span class="tag tmeta">${esc(q.t)}</span>${q.law?'<span class="tag tlaw">法改正注意</span>':''}<span style="font-size:12px;color:var(--sub)">${S.i+1} / ${S.qs.length}</span><button class="star ${fav?'on':''}" id="fav" aria-label="ブックマーク">★</button></div>`;
   let body;
   if(q.img){
     body=`<img class="qimg" id="qi" src="img/${q.img}" alt="問題 ${wareki(q.y)} ${SUB[q.s]} No.${q.n}"><div class="imghint">タップで拡大</div>
@@ -233,12 +249,16 @@ function showQ(){
   if(q.img) $('#qi').onclick=()=>{ $('#zimg').src='img/'+q.img; $('#zoom').classList.add('on'); };
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q,+b.dataset.i));
 }
+function explHTML(q){
+  return `${q.e?`<div class="expl"><b>解説</b>${esc(q.e)}</div>`:''}${q.law?`<div class="law"><b>⚠ 法改正注意（現行法令との違い）</b>${esc(q.law)}</div>`:''}${q.e?'<div class="ai">解説はAIが作成した要点メモです。法規の数値は出題当時の法令に基づきます。最新の法令・基準で確認してください。</div>':''}`;
+}
 function answer(q,i){
   if(S.ans[S.i]!==undefined) return;
   const ok=i===q.a; S.ans[S.i]=ok; rec(q.id,ok);
   document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i; if(k===q.a)b.classList.add('ok'); else if(k===i)b.classList.add('ng'); else b.classList.add('dim');});
   const last=S.i===S.qs.length-1;
   $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}">${ok?'○ 正解':'× 不正解'}<span>正答肢 ${q.a}</span></div>
+   ${explHTML(q)}
    <div class="btns"><button class="btn" id="nx">${last?'結果を見る':'次の問題 ›'}</button></div>`;
   $('#nx').onclick=()=>{ if(last) result(); else {S.i++; showQ();} };
   $('#after').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -279,7 +299,7 @@ function oxShow(){
   const {g,it}=O.items[O.i]; setTitle('頻出肢 ○×',true);
   $('#back').onclick=()=>{home(); $('#back').onclick=()=>{const f=stack.pop();f?f():home();};};
   M(`<div class="card"><div class="prog"><i style="width:${O.i/O.items.length*100}%"></i></div>
-  <div class="qhead">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}年で出題</span><span style="font-size:12px;color:var(--sub);margin-left:auto">${O.i+1} / ${O.items.length}</span></div>
+  <div class="qhead">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}回出題</span><span style="font-size:12px;color:var(--sub);margin-left:auto">${O.i+1} / ${O.items.length}</span></div>
   <div class="stem" style="font-size:16.5px">${esc(it.tx)}</div>
   <div class="ox"><button class="o" data-v="1">○</button><button class="x" data-v="0">×</button></div><div id="after"></div></div>`);
   document.querySelectorAll('.ox button').forEach(b=>b.onclick=()=>{
@@ -290,6 +310,7 @@ function oxShow(){
     const others=g.it.filter(x=>x!==it);
     const last=O.i===O.items.length-1;
     $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}" style="margin-top:12px">${ok?'正解':'不正解'}<span>この記述は「${it.ok?'○ 正しい':'× 誤り'}」（${wareki(it.y)} ${SUBS[g.s]} No.${+it.id.slice(5)} 肢${it.i}）</span></div>
+    ${(()=>{const sq=byId[it.id];return sq&&sq.e?`<div class="expl"><b>元の問題の解説（正答肢${sq.a}）</b>${esc(sq.e)}</div>`:''})()}${byId[it.id]&&byId[it.id].law?`<div class="law"><b>⚠ 法改正注意</b>${esc(byId[it.id].law)}</div>`:''}
     ${others.length?`<div class="note" style="margin:4px 0 6px">類似の記述（他年度）</div>${others.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${esc(x.tx)}</span></div>`).join('')}`:''}
     <div class="btns" style="margin-top:10px"><button class="btn sec" id="src">元の問題</button><button class="btn" id="nx">${last?'結果':'次へ ›'}</button></div>`;
     $('#nx').onclick=()=>{O.done=false; if(last) oxResult(); else {O.i++; oxShow();}};
@@ -304,7 +325,8 @@ function oxResult(){
 }
 
 // ================= FREQUENCY =================
-let fsub='s', gsub='all', gtopic='', gmin=3, gshow=30;
+let fsub='s', gsub='all', gtopic='', gmin=3, gshow=30, csub='all', cshow=20;
+const yrsHTML=yrs=>{const ys=YEARS.slice().sort((a,b)=>a-b);return `<div class="yrs">${ys.map(y=>`<i class="${yrs.includes(y)?'on':''}">${wareki(y)}</i>`).join('')}</div>`};
 function freq(){
   setTitle('頻出まとめ',false);
   const ys=YEARS.slice().sort((a,b)=>a-b);
@@ -316,7 +338,16 @@ function freq(){
   // groups filtered
   const gf=G.filter(g=>(gsub==='all'||g.s===gsub)&&(!gtopic||g.t===gtopic)&&g.yrs.length>=gmin);
   const topicOpts=[...new Set(G.filter(g=>gsub==='all'||g.s===gsub).map(g=>g.t))].sort();
+  const cf=C.filter(c=>csub==='all'||c.s===csub);
   M(`
+  <h2>同類問題ランキング（出題回数順）</h2>
+  <div class="card">
+    <p class="note" style="margin:0 0 8px">同じテーマ・同じ問い方で繰り返し出題された問題を、出題回数の多い順に並べています。右端が出題回数、色付きの年度ラベルが出題された年度です。タップすると該当問題を新しい年度から順に解けます。</p>
+    <div class="chips" id="cs">${[['all','全科目'],['g','一般'],['h','法規'],['s','設備']].map(([k,v])=>`<button class="chip ${csub===k?'on':''}" data-s="${k}">${v}</button>`).join('')}</div>
+    <div style="margin-top:6px">${cf.slice(0,cshow).map((c,i)=>{const ys=[...new Set(c.ids.map(id=>+id.slice(0,4)))].sort((a,b)=>b-a);const lw=c.ids.some(id=>byId[id]&&byId[id].law);return `<div class="rk" data-c="${C.indexOf(c)}"><span class="n">${i+1}</span><span class="bd"><span class="lb">${esc(c.lb)}</span><span class="mt">${subTag(c.s)}<span class="tag tmeta">${esc(c.t)}</span>${lw?'<span class="tag tlaw">法改正注意あり</span>':''}</span>${yrsHTML(ys)}</span><span class="ct">${ys.length}回</span></div>`}).join('')||'<div class="empty">該当なし</div>'}</div>
+    ${cf.length>cshow?`<button class="more" id="cmore">さらに表示（残り${cf.length-cshow}件）</button>`:''}
+  </div>
+
   <h2>分野別 出題数（10年）</h2>
   <div class="card">
     <div class="chips" id="fs">${['g','h','s'].map(s=>`<button class="chip ${fsub===s?'on':''}" data-s="${s}">${SUB[s]}</button>`).join('')}</div>
@@ -327,7 +358,7 @@ function freq(){
     <p class="note" style="margin-top:8px">H29〜R元は一般30・法規20・設備50問（5肢）、R2以降は27・18・60問（4肢）。分野は問題文の主題から自動分類。</p>
   </div>
 
-  <h2>繰り返し出題された記述（頻出肢）</h2>
+  <h2>繰り返し出題された記述（頻出肢・出題回数順）</h2>
   <div class="card">
     <p class="note" style="margin:0 0 8px">2つ以上の年度で同一・類似の記述が出た選択肢を、正答肢から判定した ○（正しい）／×（誤り）付きでまとめています。数値や語句を入れ替えた「ひっかけ」も並べて確認できます。</p>
     <div class="row" style="margin-bottom:8px">
@@ -345,6 +376,9 @@ function freq(){
   ${YEARS.map(y=>{const p=P[y];const full=y<=2019?[30,20,50,100]:[27,18,60,105];return `<tr><td class="l">${wareki(y)}（${y}）</td>${p.map((v,k)=>`<td>${v}<span style="color:var(--sub);font-size:11px">/${full[k]}</span></td>`).join('')}</tr>`}).join('')}
   </table><p class="note">原則はR2以降で一般13・法規9・設備30・総得点70点。難易度により補正あり。</p></div>
   `);
+  document.querySelectorAll('#cs .chip').forEach(b=>b.onclick=()=>{csub=b.dataset.s;cshow=20;const y=window.scrollY;freq();window.scrollTo(0,y);});
+  document.querySelectorAll('.rk[data-c]').forEach(el=>el.onclick=()=>{const c=C[+el.dataset.c];const qs=c.ids.map(id=>byId[id]).filter(Boolean).sort((a,b)=>b.y-a.y);tab='drill';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill'));start(qs,c.lb,{noShuffle:true});});
+  if($('#cmore')) $('#cmore').onclick=()=>{cshow+=30;const y=window.scrollY;freq();window.scrollTo(0,y);};
   document.querySelectorAll('#fs .chip').forEach(b=>b.onclick=()=>{fsub=b.dataset.s;freq();});
   document.querySelectorAll('.heat tr[data-t]').forEach(tr=>tr.onclick=()=>{const qs=Q.filter(q=>q.s===fsub&&q.t===tr.dataset.t).sort((a,b)=>b.y-a.y); tab='drill'; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill')); start(qs,tr.dataset.t);});
   $('#gs').onchange=e=>{gsub=e.target.value;gtopic='';gshow=30;freq();};
@@ -354,7 +388,8 @@ function freq(){
   if($('#gox')) $('#gox').onclick=()=>{tab='drill';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill'));oxStart(shuffle(gf).slice(0,20));};
 }
 function gCard(g){
-  return `<div class="card"><div class="grp"><div class="gh">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}年で出題</span></div>
+  return `<div class="card"><div class="grp"><div class="gh">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}回出題</span></div>
+  ${yrsHTML(g.yrs)}
   ${g.it.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${esc(x.tx)}</span></div>`).join('')}</div></div>`;
 }
 
