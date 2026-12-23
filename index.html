@@ -123,6 +123,12 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--l
 .law{background:#fff6e6;border:1px solid #f0c878;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
 .law b{display:block;font-size:12.5px;color:#b06d00;margin-bottom:2px}
 .tlaw{background:#fff0d4;color:#b06d00}
+.tlv3{background:#fde2e0;color:#b3261e}.tlv1{background:#eef0f3;color:#5b6573}
+.law.lv3{background:#fdecea;border-color:#f1a7a0}.law.lv3 b{color:#b3261e}
+.law.lv1{background:#f5f6f8;border-color:#d7dbe1}.law.lv1 b{color:#5b6573}
+.lr{display:flex;gap:8px;align-items:flex-start;padding:8px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:13.5px;line-height:1.5}
+.lr:first-child{border-top:0}.lr .id{flex:none;font-weight:700;color:var(--navy);width:74px}
+.lcnt{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}.lcnt span{font-size:12.5px;border-radius:8px;padding:4px 9px}
 .ai{font-size:11px;color:var(--sub);margin:-4px 2px 10px}
 .rk{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}
 .rk:first-child{border-top:0}
@@ -150,6 +156,34 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--l
 .tb i{display:block;height:100%}
 .lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
 .lg span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;background:var(--c)}
+.opt{font-size:16px;line-height:1.65;padding:12px 13px}
+.stem{font-size:16.5px;line-height:1.65}
+.actbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:9;padding:10px 14px 8px;background:linear-gradient(rgba(244,246,249,0),var(--bg) 35%)}
+.actbar .btn{max-width:732px;margin:0 auto;display:block;box-shadow:0 4px 14px rgba(15,41,58,.18);min-height:52px}
+.spacer{height:74px}
+details.fold{border-radius:12px;margin:0 0 10px}
+details.fold>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;padding:10px 12px;display:flex;justify-content:space-between;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:'＋';color:var(--sub);flex:none}
+details.fold[open]>summary::after{content:'－'}
+details.fold>div{padding:0 12px 10px;font-size:13.5px;line-height:1.65;white-space:pre-wrap}
+details.fold.adv{background:#eef7f6;border:1px solid #bfe1dd;padding:0}
+details.fold.adv>summary{color:var(--teal)}
+details.fold.lv1{background:#f5f6f8;border:1px solid #d7dbe1}
+details.fold.lv1>summary{color:#5b6573}
+.verdict .mine{font-size:13px;color:var(--sub);font-weight:500}
+.resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer;background:var(--navy);color:#fff}
+.resume b{display:block;font-size:16px}.resume small{opacity:.85;font-size:12.5px}
+.resume .arr{margin-left:auto;font-size:22px}
+.mode.empty{opacity:.55}
+.tlv3{background:#c62828!important;color:#fff!important}
+.lfil{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.lr{flex-wrap:wrap}.lr .full{display:none;flex-basis:100%;font-size:13px;line-height:1.65;white-space:pre-wrap;background:#fffaf0;border-radius:8px;padding:8px 10px;margin-top:4px}
+.lr.open .full{display:block}.lr .short{flex:1;min-width:0}
+.lr.open .short .ell{display:none}
+.grow{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:6px;margin-bottom:8px}.grow select{width:100%;min-width:0;font-size:15px;padding:8px 6px}
+.st mark{background:#fff1b8;font-weight:700;padding:0 1px;border-radius:3px}
+.kpi .wk{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -164,6 +198,7 @@ select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--l
 <script src="data.js"></script>
 <script>
 (()=>{
+const LVN={3:['正答変更','tlv3','⚠ 法改正で正答が一つに定まらない問題'],2:['法改正','tlaw','⚠ 法改正注意（現行法令との違い）'],1:['用語変更','tlv1','ℹ 用語・法律名の変更']};
 const D=window.BMEE, Q=D.Q, G=D.G, P=D.P, C=D.C||[], SUMM=D.SUMM||[], TS=D.TS||{};
 const CofQ={}; C.forEach(c=>c.ids.forEach(id=>CofQ[id]=c));
 const TK=[['数値','#c8892a'],['逆転','#c0473f'],['用語','#2e6fb0'],['付加・削除','#7a8796']];
@@ -199,7 +234,9 @@ function home(){
   stack=[]; setTitle('建築設備士 一次 過去問ドリル',false);
   const p=pool(); const wrong=p.filter(q=>ST.h[q.id]&&ST.h[q.id][2]===0); const bm=p.filter(q=>ST.bm.includes(q.id));
   const oxn=G.filter(g=>ST.sub==='all'||g.s===ST.sub).length;
+  const L=ST.last&&ST.last.ids&&ST.last.ids.length?ST.last:null;
   M(`
+  ${L?`<button class="resume" id="resume"><span><b>前回の続きから再開</b><small>${esc(L.title)}・${L.i+1} / ${L.ids.length}問目</small></span><span class="arr">›</span></button>`:''}
   <div class="card">
     <div class="chips" id="subs">${[['all','全科目'],['g','建築一般知識'],['h','建築法規'],['s','建築設備']].map(([k,v])=>`<button class="chip ${ST.sub===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>
     <div class="row" style="margin-top:10px;gap:16px">
@@ -212,8 +249,8 @@ function home(){
   <button class="mode" id="m-topic"><span class="ic" style="background:var(--teal)">分</span><span><b>分野別</b><small>同じ分野を年度横断でまとめて解く</small></span><span class="arr">›</span></button>
   <button class="mode" id="m-rand"><span class="ic" style="background:#3c6fb6">ラ</span><span><b>ランダム</b><small>10問・20問・30問から選択</small></span><span class="arr">›</span></button>
   <button class="mode" id="m-ox"><span class="ic" style="background:var(--amber)">○×</span><span><b>頻出肢 ○×</b><small>複数年で繰り返し出た記述 ${oxn}組から20問</small></span><span class="arr">›</span></button>
-  <button class="mode" id="m-wrong"><span class="ic" style="background:var(--ng)">苦</span><span><b>苦手復習</b><small>直近で間違えた問題 ${wrong.length}問</small></span><span class="arr">›</span></button>
-  <button class="mode" id="m-bm"><span class="ic" style="background:#e0a116">★</span><span><b>ブックマーク</b><small>★を付けた問題 ${bm.length}問</small></span><span class="arr">›</span></button>
+  <button class="mode ${wrong.length?'':'empty'}" id="m-wrong"><span class="ic" style="background:var(--ng)">苦</span><span><b>苦手復習</b><small>直近で間違えた問題 ${wrong.length}問</small></span><span class="arr">›</span></button>
+  <button class="mode ${bm.length?'':'empty'}" id="m-bm"><span class="ic" style="background:#e0a116">★</span><span><b>ブックマーク</b><small>★を付けた問題 ${bm.length}問</small></span><span class="arr">›</span></button>
   <p class="note" style="margin-top:14px">出典：公益財団法人 建築技術教育普及センター「建築設備士試験 第一次試験（学科）」問題・正答肢（平成29年〜令和8年）。法令問題は各年度の試験時点の法令に基づく正答です。図・表・数式を含む問題は問題用紙の画像で表示します（タップで拡大）。</p>
   `);
   document.querySelectorAll('#subs .chip').forEach(b=>b.onclick=()=>{ST.sub=b.dataset.k;save();home();});
@@ -221,6 +258,7 @@ function home(){
   $('#shuf').onchange=e=>{ST.shuf=e.target.checked;save();};
   $('#m-year').onclick=yearPick; $('#m-topic').onclick=topicPick; $('#m-rand').onclick=randPick;
   $('#m-ox').onclick=()=>oxStart();
+  if($('#resume')) $('#resume').onclick=()=>{const qs=L.ids.map(id=>byId[id]).filter(Boolean); S={qs,i:Math.min(L.i,qs.length-1),ans:[],title:L.title,year:L.year}; stack=[home]; showQ();};
   $('#m-wrong').onclick=()=>wrong.length?start(wrong,'苦手復習'):alert('まだ間違えた問題はありません');
   $('#m-bm').onclick=()=>bm.length?start(bm,'ブックマーク'):alert('★を付けた問題はまだありません');
 }
@@ -252,10 +290,11 @@ function start(list,title,opt={}){
 }
 function showQ(){
   const q=S.qs[S.i]; setTitle(S.title,true);
+  ST.last={ids:S.qs.map(x=>x.id),i:S.i,title:S.title,year:S.year}; save();
   $('#back').onclick=()=>{ if(S.ans.length&&!confirm('中断して戻りますか？（解答済みの記録は保存されています）'))return; home(); $('#back').onclick=()=>{const f=stack.pop();f?f():home();}; };
   const fav=ST.bm.includes(q.id);
   const head=`<div class="prog"><i style="width:${S.i/S.qs.length*100}%"></i></div>
-  <div class="qhead">${subTag(q.s)}<span class="tag tmeta">${wareki(q.y)} No.${q.n}</span><span class="tag tmeta">${esc(q.t)}</span>${q.law?'<span class="tag tlaw">法改正注意</span>':''}<span style="font-size:12px;color:var(--sub)">${S.i+1} / ${S.qs.length}</span><button class="star ${fav?'on':''}" id="fav" aria-label="ブックマーク">★</button></div>`;
+  <div class="qhead">${subTag(q.s)}<span class="tag tmeta">${wareki(q.y)} No.${q.n}</span><span class="tag tmeta">${esc(q.t)}</span>${q.lv?`<span class="tag ${LVN[q.lv][1]}">${LVN[q.lv][0]}</span>`:''}<span style="font-size:12px;color:var(--sub)">${S.i+1} / ${S.qs.length}問</span><button class="star ${fav?'on':''}" id="fav" aria-label="ブックマーク">★</button></div>`;
   let body;
   if(q.img){
     body=`<img class="qimg" id="qi" src="img/${q.img}" alt="問題 ${wareki(q.y)} ${SUB[q.s]} No.${q.n}"><div class="imghint">タップで拡大</div>
@@ -269,16 +308,19 @@ function showQ(){
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q,+b.dataset.i));
 }
 function explHTML(q){
-  return `${q.e?`<div class="expl"><b>解説</b>${esc(q.e)}</div>`:''}${q.law?`<div class="law"><b>⚠ 法改正注意（現行法令との違い）</b>${esc(q.law)}</div>`:''}${CofQ[q.id]?`<div class="adv"><b>📌 頻出テーマ「${esc(CofQ[q.id].lb)}」（${new Set(CofQ[q.id].ids.map(i=>i.slice(0,4))).size}回出題）の対策</b>${esc(CofQ[q.id].adv)}</div>`:''}${q.e?'<div class="ai">解説はAIが作成した要点メモです。法規の数値は出題当時の法令に基づきます。最新の法令・基準で確認してください。</div>':''}`;
+  const c=CofQ[q.id];
+  const lawH=!q.law?'':q.lv===1?`<details class="fold lv1"><summary>${LVN[1][2]}（タップで表示）</summary><div>${esc(q.law)}</div></details>`:`<div class="law lv${q.lv}"><b>${LVN[q.lv][2]}</b>${esc(q.law)}</div>`;
+  return `${q.e?`<div class="expl"><b>解説</b>${esc(q.e)}</div>`:''}${lawH}${c?`<details class="fold adv"><summary>📌 頻出テーマ「${esc(c.lb)}」（${new Set(c.ids.map(i=>i.slice(0,4))).size}回出題）の対策</summary><div>${esc(c.adv)}</div></details>`:''}${q.e?'<div class="ai">解説はAIが作成した要点メモです。法規の数値は出題当時の法令に基づきます。最新の法令・基準で確認してください。</div>':''}`;
 }
 function answer(q,i){
   if(S.ans[S.i]!==undefined) return;
   const ok=i===q.a; S.ans[S.i]=ok; rec(q.id,ok);
   document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i; if(k===q.a)b.classList.add('ok'); else if(k===i)b.classList.add('ng'); else b.classList.add('dim');});
   const last=S.i===S.qs.length-1;
-  $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}">${ok?'○ 正解':'× 不正解'}<span>正答肢 ${q.a}</span></div>
-   ${explHTML(q)}
-   <div class="btns"><button class="btn" id="nx">${last?'結果を見る':'次の問題 ›'}</button></div>`;
+  $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}">${ok?'○ 正解':'× 不正解'}<span>正答 ${q.a}</span><span class="mine">あなたの解答 ${i}</span></div>
+   ${explHTML(q)}<div class="spacer"></div>
+   <div class="actbar"><button class="btn" id="nx">${last?'結果を見る':'次の問題 ›'}</button></div>`;
+  if(last) ST.last=null, save();
   $('#nx').onclick=()=>{ if(last) result(); else {S.i++; showQ();} };
   $('#after').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -330,7 +372,7 @@ function oxShow(){
     const last=O.i===O.items.length-1;
     $('#after').innerHTML=`<div class="verdict ${ok?'ok':'ng'}" style="margin-top:12px">${ok?'正解':'不正解'}<span>この記述は「${it.ok?'○ 正しい':'× 誤り'}」（${wareki(it.y)} ${SUBS[g.s]} No.${+it.id.slice(5)} 肢${it.i}）</span></div>
     ${trapHTML(g.tr)}
-    ${(()=>{const sq=byId[it.id];return sq&&sq.e?`<div class="expl"><b>元の問題の解説（正答肢${sq.a}）</b>${esc(sq.e)}</div>`:''})()}${byId[it.id]&&byId[it.id].law?`<div class="law"><b>⚠ 法改正注意</b>${esc(byId[it.id].law)}</div>`:''}
+    ${(()=>{const sq=byId[it.id];return sq&&sq.e?`<div class="expl"><b>元の問題の解説（正答肢${sq.a}）</b>${esc(sq.e)}</div>`:''})()}${byId[it.id]&&byId[it.id].law?`<div class="law lv${byId[it.id].lv}"><b>${LVN[byId[it.id].lv][2]}</b>${esc(byId[it.id].law)}</div>`:''}
     ${others.length?`<div class="note" style="margin:4px 0 6px">類似の記述（他年度）</div>${others.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${esc(x.tx)}</span></div>`).join('')}`:''}
     <div class="btns" style="margin-top:10px"><button class="btn sec" id="src">元の問題</button><button class="btn" id="nx">${last?'結果':'次へ ›'}</button></div>`;
     $('#nx').onclick=()=>{O.done=false; if(last) oxResult(); else {O.i++; oxShow();}};
@@ -345,7 +387,7 @@ function oxResult(){
 }
 
 // ================= FREQUENCY =================
-let fsub='s', gsub='all', gtopic='', gmin=3, gshow=30, csub='all', cshow=20;
+let lfil=0, fsub='s', gsub='all', gtopic='', gmin=3, gshow=30, csub='all', cshow=20;
 const yrsHTML=yrs=>{const ys=YEARS.slice().sort((a,b)=>a-b);return `<div class="yrs">${ys.map(y=>`<i class="${yrs.includes(y)?'on':''}">${wareki(y)}</i>`).join('')}</div>`};
 function freq(){
   setTitle('頻出まとめ',false);
@@ -360,7 +402,20 @@ function freq(){
   const topicOpts=[...new Set(G.filter(g=>gsub==='all'||g.s===gsub).map(g=>g.t))].sort();
   const cf=C.filter(c=>csub==='all'||c.s===csub);
   const tsBar=s=>{const t=TS[s]||{};const n=TK.reduce((a,[k])=>a+(t[k]||0),0)||1;return `<div style="font-size:12.5px;font-weight:700">${SUB[s]} <span style="color:var(--sub);font-weight:400">（${n}組）</span></div><div class="tb">${TK.map(([k,c])=>`<i style="width:${(t[k]||0)/n*100}%;background:${c}" title="${k}"></i>`).join('')}</div>`};
+  const LQ=Q.filter(q=>q.lv).sort((a,b)=>b.lv-a.lv||a.y-b.y||a.s.localeCompare(b.s)||a.n-b.n);
+  const lc=l=>LQ.filter(q=>q.lv===l).length;
   M(`
+  <h2>法改正チェック（2026年12月時点）</h2>
+  <div class="card">
+    <p class="note" style="margin:0 0 6px">古い問題を現行法令と照合した結果です。ChatGPT・Gemini・Grokの3つのAIに全選択肢を独立にチェックさせ、指摘を法令・行政資料で確かめてから採用しました。</p>
+    <div class="lcnt"><span class="tlv3">正答変更 ${lc(3)}問</span><span class="tlaw">法改正 ${lc(2)}問</span><span class="tlv1">用語変更 ${lc(1)}問</span></div>
+    <p class="note" style="margin:0 0 6px">正答変更＝現行法では別の肢も誤りになり、正答が一つに定まらない問題。法改正＝数値や制度が変わったが正答は同じ問題。用語変更＝用語や法律名だけが変わった問題。</p>
+    <div class="lfil" id="lfil">${[[0,'正答変更＋法改正'],[3,'正答変更のみ'],[1,'用語変更']].map(([k,v])=>`<button class="chip ${lfil===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>
+    <div>${LQ.filter(q=>lfil===0?q.lv>=2:q.lv===lfil).map(q=>`<div class="lr" data-lq="${q.id}"><span class="id">${wareki(q.y)} ${q.s==='h'?'法規':q.s==='s'?'設備':'一般'}${q.n}</span><span class="short"><span class="tag ${LVN[q.lv][1]}">${LVN[q.lv][0]}</span> ${esc(q.law.split('\n')[0].slice(0,46))}<span class="ell">…</span></span><span class="full">${esc(q.law)}
+<button class="chip on" data-go1="${q.id}" style="margin-top:6px">この問題を解く</button></span></div>`).join('')||'<div class="empty">該当なし</div>'}</div>
+    <button class="btn" id="lqgo" style="margin-top:8px;padding:10px">法改正・用語変更のある${LQ.length}問を解く</button>
+  </div>
+
   <h2>ひっかけの傾向と対策</h2>
   <div class="card">
     <p class="note" style="margin:0 0 8px">2つ以上の年度で出題された記述のうち、正しい版と誤った版が両方ある組を比べ、どこを入れ替えて誤りを作っているかを分類しました。</p>
@@ -373,7 +428,7 @@ function freq(){
   <div class="card">
     <p class="note" style="margin:0 0 8px">同じテーマ・同じ問い方で繰り返し出題された問題を、出題回数の多い順に並べています。右端が出題回数、色付きの年度ラベルが出題された年度です。タップすると「狙われるポイント」と「対策アドバイス」を表示し、そこから該当問題を解けます。</p>
     <div class="chips" id="cs">${[['all','全科目'],['g','一般'],['h','法規'],['s','設備']].map(([k,v])=>`<button class="chip ${csub===k?'on':''}" data-s="${k}">${v}</button>`).join('')}</div>
-    <div style="margin-top:6px">${cf.slice(0,cshow).map((c,i)=>{const ys=[...new Set(c.ids.map(id=>+id.slice(0,4)))].sort((a,b)=>b-a);const lw=c.ids.some(id=>byId[id]&&byId[id].law);return `<div class="rk" data-c="${C.indexOf(c)}"><span class="n">${i+1}</span><span class="bd"><span class="lb">${esc(c.lb)}</span><span class="mt">${subTag(c.s)}<span class="tag tmeta">${esc(c.t)}</span>${lw?'<span class="tag tlaw">法改正注意あり</span>':''}</span>${yrsHTML(ys)}<span class="rkd"><span class="adv" style="display:block"><b>狙われるポイント</b>${esc(c.pt)}<b>対策アドバイス</b>${esc(c.adv)}</span><button class="btn" data-go="${C.indexOf(c)}" style="margin-top:6px;padding:10px">このテーマを解く（${c.ids.length}問）</button></span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="ct">${ys.length}回</span><span class="chev">▶</span></span></div>`}).join('')||'<div class="empty">該当なし</div>'}</div>
+    <div style="margin-top:6px">${cf.slice(0,cshow).map((c,i)=>{const ys=[...new Set(c.ids.map(id=>+id.slice(0,4)))].sort((a,b)=>b-a);const lw=c.ids.some(id=>byId[id]&&byId[id].lv>=2);return `<div class="rk" data-c="${C.indexOf(c)}"><span class="n">${i+1}</span><span class="bd"><span class="lb">${esc(c.lb)}</span><span class="mt">${subTag(c.s)}<span class="tag tmeta">${esc(c.t)}</span>${lw?'<span class="tag tlaw">法改正注意あり</span>':''}</span>${yrsHTML(ys)}<span class="rkd"><span class="adv" style="display:block"><b>狙われるポイント</b>${esc(c.pt)}<b>対策アドバイス</b>${esc(c.adv)}</span><button class="btn" data-go="${C.indexOf(c)}" style="margin-top:6px;padding:10px">このテーマを解く（${c.ids.length}問）</button></span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="ct">${ys.length}回</span><span class="chev">▶</span></span></div>`}).join('')||'<div class="empty">該当なし</div>'}</div>
     ${cf.length>cshow?`<button class="more" id="cmore">さらに表示（残り${cf.length-cshow}件）</button>`:''}
   </div>
 
@@ -390,7 +445,7 @@ function freq(){
   <h2>繰り返し出題された記述（頻出肢・出題回数順）</h2>
   <div class="card">
     <p class="note" style="margin:0 0 8px">2つ以上の年度で同一・類似の記述が出た選択肢を、正答肢から判定した ○（正しい）／×（誤り）付きでまとめています。数値や語句を入れ替えた「ひっかけ」も並べて確認できます。</p>
-    <div class="row" style="margin-bottom:8px">
+    <div class="grow">
       <select id="gs"><option value="all">全科目</option>${['g','h','s'].map(s=>`<option value="${s}" ${gsub===s?'selected':''}>${SUB[s]}</option>`).join('')}</select>
       <select id="gt"><option value="">全分野</option>${topicOpts.map(t=>`<option ${gtopic===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
       <select id="gm">${[2,3,4,5].map(n=>`<option value="${n}" ${gmin===n?'selected':''}>${n}年以上</option>`).join('')}</select>
@@ -405,6 +460,10 @@ function freq(){
   ${YEARS.map(y=>{const p=P[y];const full=y<=2019?[30,20,50,100]:[27,18,60,105];return `<tr><td class="l">${wareki(y)}（${y}）</td>${p.map((v,k)=>`<td>${v}<span style="color:var(--sub);font-size:11px">/${full[k]}</span></td>`).join('')}</tr>`}).join('')}
   </table><p class="note">原則はR2以降で一般13・法規9・設備30・総得点70点。難易度により補正あり。</p></div>
   `);
+  const goDrill=(qs,lb)=>{tab='drill';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill'));start(qs,lb,{noShuffle:true});};
+  if($('#lqgo')) $('#lqgo').onclick=()=>goDrill(LQ,'法改正・用語変更');
+  document.querySelectorAll('.lr[data-lq]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-go1]'))goDrill([byId[el.dataset.lq]],'法改正チェック');else el.classList.toggle('open');});
+  document.querySelectorAll('#lfil .chip').forEach(b=>b.onclick=()=>{lfil=+b.dataset.k;const y=window.scrollY;freq();window.scrollTo(0,y);});
   document.querySelectorAll('#cs .chip').forEach(b=>b.onclick=()=>{csub=b.dataset.s;cshow=20;const y=window.scrollY;freq();window.scrollTo(0,y);});
   document.querySelectorAll('.rk[data-c]').forEach(el=>el.onclick=e=>{if(!e.target.closest('[data-go]')){el.classList.toggle('open');return;}const c=C[+el.dataset.c];const qs=c.ids.map(id=>byId[id]).filter(Boolean).sort((a,b)=>b.y-a.y);tab='drill';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill'));start(qs,c.lb,{noShuffle:true});});
   if($('#cmore')) $('#cmore').onclick=()=>{cshow+=30;const y=window.scrollY;freq();window.scrollTo(0,y);};
@@ -416,10 +475,14 @@ function freq(){
   if($('#gmore')) $('#gmore').onclick=()=>{gshow+=30;const y=window.scrollY;freq();window.scrollTo(0,y);};
   if($('#gox')) $('#gox').onclick=()=>{tab='drill';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill'));oxStart(shuffle(gf).slice(0,20));};
 }
+const fw=t=>String(t).replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+const mkRe=w=>{w=fw(w).replace(/\s/g,''); return w?new RegExp([...w].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')):null;};
+const markTx=(tx,w,avoid)=>{tx=fw(tx); const re=w&&mkRe(w); if(!re) return esc(tx); const ar=avoid&&mkRe(avoid); if(ar&&ar.test(tx)) return esc(tx);
+  const m=tx.match(re); if(!m) return esc(tx); return esc(tx.slice(0,m.index))+'<mark>'+esc(m[0])+'</mark>'+esc(tx.slice(m.index+m[0].length));};
 function gCard(g){
   return `<div class="card"><div class="grp"><div class="gh">${subTag(g.s)}<span class="tag tmeta">${esc(g.t)}</span><span class="tag" style="background:var(--amber-l);color:var(--amber)">${g.yrs.length}回出題</span></div>
   ${yrsHTML(g.yrs)}${trapHTML(g.tr)}
-  ${g.it.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${esc(x.tx)}</span></div>`).join('')}</div></div>`;
+  ${g.it.map(x=>`<div class="st"><span class="mk ${x.ok?'o':'x'}">${x.ok?'○':'×'}</span><span class="yy">${wareki(x.y)}</span><span>${g.tr&&g.tr.p[0]?markTx(x.tx,x.ok?g.tr.p[0].o:g.tr.p[0].x,x.ok?g.tr.p[0].x:null):esc(x.tx)}</span></div>`).join('')}</div></div>`;
 }
 
 // ================= STATS =================
@@ -428,12 +491,15 @@ function stat(){
   const ids=Object.keys(ST.h); const n=ids.length; const c=ids.filter(id=>ST.h[id][2]===1).length;
   const tot=ids.reduce((a,id)=>a+ST.h[id][0]+ST.h[id][1],0);
   const rows=['g','h','s'].map(s=>{const qs=Q.filter(q=>q.s===s);const a=acc(qs);return {s,qs,a}});
-  M(`<div class="card"><div class="kpi"><div><b>${n}</b><small>解いた問題 / ${Q.length}</small></div><div><b>${n?Math.round(c/n*100):0}%</b><small>直近の正答率</small></div><div><b>${tot}</b><small>延べ解答数</small></div></div></div>
+  const TP=[]; ['g','h','s'].forEach(s=>topicsOf(s).forEach(([t,tq])=>{const b=acc(tq); if(b.n>=5) TP.push({s,t,tq,b});}));
+  const weak=TP.sort((a,b)=>a.b.rate-b.b.rate).slice(0,3);
+  M(`${weak.length?`<div class="card"><b style="font-size:14px">弱点分野（5問以上解いた分野で正答率が低い順）</b><div style="font-size:13.5px;margin:6px 0 8px">${weak.map(w=>`${esc(w.t)}（${Math.round(w.b.rate*100)}%）`).join('、')}</div><button class="btn" id="wk">弱点3分野をまとめて復習</button></div>`:''}<div class="card"><div class="kpi"><div><b>${n}</b><small>解いた問題 / ${Q.length}</small></div><div><b>${n?Math.round(c/n*100):0}%</b><small>直近の正答率</small></div><div><b>${tot}</b><small>延べ解答数</small></div></div></div>
   ${rows.map(({s,qs,a})=>`<h2>${SUB[s]}　<span style="font-weight:400;font-size:13px;color:var(--sub)">${a.n}/${qs.length}問・${a.n?Math.round(a.rate*100)+'%':'—'}</span></h2>
-  <div class="card list">${topicsOf(s).map(([t,tq])=>{const b=acc(tq);return `<div class="it" data-s="${s}" data-t="${esc(t)}"><span class="nm">${esc(t)}</span><span class="ct">${b.n}/${tq.length}${b.n?`・${Math.round(b.rate*100)}%`:''}</span><span class="bar"><i style="width:${b.n?b.rate*100:0}%;background:${b.n&&b.rate<.6?'var(--ng)':'var(--teal)'}"></i></span></div>`}).join('')}</div>`).join('')}
+  <div class="card list">${topicsOf(s).map(([t,tq])=>{const b=acc(tq);return `<div class="it" data-s="${s}" data-t="${esc(t)}"><span class="nm">${esc(t)}</span><span class="ct">${b.n}/${tq.length}${b.n>=5?`・${Math.round(b.rate*100)}%`:b.n?'・判定前':''}</span><span class="bar"><i style="width:${b.n?b.rate*100:0}%;background:${b.n<5?'#b8c2cf':b.rate<.6?'var(--ng)':'var(--teal)'}"></i></span></div>`}).join('')}</div>`).join('')}
   <button class="btn sec" id="rs" style="margin-top:8px">記録をリセット</button>
-  <p class="note">記録はこの端末のブラウザ内にのみ保存されます。</p>`);
+  <p class="note">記録はこの端末のブラウザ内にのみ保存されます。正答率は5問以上解いた分野だけ色分けし、それ未満は「判定前」として灰色で表示します。</p>`);
   document.querySelectorAll('.list .it').forEach(el=>el.onclick=()=>{const qs=Q.filter(q=>q.s===el.dataset.s&&q.t===el.dataset.t).sort((a,b)=>b.y-a.y); tab='drill'; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill')); start(qs,el.dataset.t);});
+  if($('#wk')) $('#wk').onclick=()=>{const qs=weak.flatMap(w=>w.tq).sort((a,b)=>b.y-a.y); tab='drill'; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='drill')); start(qs,'弱点分野の復習');};
   $('#rs').onclick=()=>{if(confirm('解答記録・ブックマークをすべて消去しますか？')){ST.h={};ST.bm=[];ST.ox={};save();stat();}};
 }
 
